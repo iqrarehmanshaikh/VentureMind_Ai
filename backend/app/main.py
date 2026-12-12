@@ -20,7 +20,11 @@ from .reports.pdf import render_report_pdf
 logger = logging.getLogger(__name__)
 
 app = FastAPI(title=settings.app_name, version="1.0.0", description="Multi-agent startup intelligence and feasibility analysis")
-app.add_middleware(CORSMiddleware, allow_origins=[settings.frontend_origin], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
+allowed_origins = {
+    settings.frontend_origin.strip().rstrip("/"),
+    "https://frontend-production-286b0bb3.up.railway.app",
+}
+app.add_middleware(CORSMiddleware, allow_origins=sorted(allowed_origins), allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
 
 
 def owned_startup(db: Session, startup_id: int, user_id: int) -> Startup:
