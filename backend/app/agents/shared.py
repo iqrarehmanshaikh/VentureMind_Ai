@@ -1,6 +1,6 @@
 """Shared prompts and validated generation helper for all specialist agents."""
 import re
-from ..core.llm_factory import generate_structured
+from ..core.llm_factory import ProviderFailure, generate_structured
 from ..agent_schemas import OUTPUT_SCHEMAS
 from ..config import settings
 
@@ -25,6 +25,7 @@ async def ask_llm(agent: str, context: dict, fallback: dict) -> dict:
     except Exception as exc:
         result = dict(fallback)
         configured = any(key.strip() for key in (settings.groq_api_key, settings.gemini_api_key, settings.openrouter_api_key))
-        result["generation_note"] = (f"Configured LLM providers could not complete this request; safe fallback used ({type(exc).__name__})." if configured
+        detail = str(exc) if isinstance(exc, ProviderFailure) else type(exc).__name__
+        result["generation_note"] = (f"Configured LLM providers could not complete this request; safe fallback used. {detail}" if configured
                                      else "No LLM API keys are configured. Add a provider key to .env for AI-generated analysis.")
         return result

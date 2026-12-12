@@ -67,9 +67,14 @@ async def generate_structured(agent: str, system: str, context: dict[str, Any],
                 validated = schema.model_validate(parsed)
                 logger.info("Agent %s completed using %s", agent, name)
                 return validated.model_dump(mode="json")
-            except (httpx.TimeoutException, httpx.NetworkError, ProviderFailure) as exc:
+            except (httpx.TimeoutException, httpx.NetworkError) as exc:
                 failures.append(f"{name}: {type(exc).__name__}")
                 logger.warning("Agent %s provider %s unavailable (%s)", agent, name, type(exc).__name__)
+                continue
+            except ProviderFailure as exc:
+                # ProviderFailure contains only a safe HTTP status, never a response body or key.
+                failures.append(f"{name}: {exc}")
+                logger.warning("Agent %s provider %s unavailable (%s)", agent, name, exc)
                 continue
             except httpx.HTTPStatusError as exc:
                 failures.append(f"{name}: HTTP {exc.response.status_code}")
