@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # VentureMind AI
 
 VentureMind AI turns a startup concept into a structured feasibility report with five specialist perspectives: Idea Analyst, Market Researcher, Customer Intelligence, Financial Analyst, and Strategy & Critic.
