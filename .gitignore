@@ -1,0 +1,19 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.db
+node_modules/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+
+# Local dependency/runtime caches
+.npm-cache/
+backend/.uv-cache/
+backend/.python-managed/
+backend/.tmp/
+backend/.pip-cache/
