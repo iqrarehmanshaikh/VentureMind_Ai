@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # VentureMind AI
 
 VentureMind AI turns a startup concept into a structured feasibility report with five specialist perspectives: Idea Analyst, Market Researcher, Customer Intelligence, Financial Analyst, and Strategy & Critic.
@@ -90,3 +91,6 @@ To use an existing local database from Docker, set `DATABASE_URL_DOCKER` to a UR
 - Pricing and cost assumptions are illustrative until validated with customers and suppliers.
 - Long analyses run in the API process. Multi-instance production use needs a shared job queue and checkpoint store.
 - Tests use mocks and require the backend dependencies; run them from `backend` with `python -m pytest`.
+=======
+# VentureMind_Ai
+>>>>>>> 360a9c2d73b98af9669f82427ddea34d608f4a69
